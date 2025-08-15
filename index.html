@@ -22,12 +22,16 @@
   
   body{
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    color: var(--text);
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #2c8b7a 100%);
-    background-attachment: fixed;
-    display:flex; align-items:center; justify-content:center;
-    min-height: 100vh;
-    overflow-x: hidden;
+  color: var(--text);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #2c8b7a 100%);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* Alinha ao topo em vez do centro */
+  min-height: 100vh;
+  padding: 20px 0; /* Espaçamento mínimo */
+  overflow-x: hidden;
+  overflow-y: auto; /* Permite scroll vertical quando necessário */
   }
 
   body::before{
@@ -45,14 +49,18 @@
   }
 
   .app{
-    position:relative; z-index:1;
-    width:min(1000px, 95vw);
-    border-radius:25px;
-    background: var(--card-bg);
-    box-shadow: 0 25px 50px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.1);
-    overflow: hidden;
-    backdrop-filter: blur(20px);
-    animation: appFloat 6s infinite ease-in-out;
+    position: relative;
+  z-index: 1;
+  width: min(1000px, 95vw);
+  border-radius: 25px;
+  background: var(--card-bg);
+  box-shadow: 0 25px 50px rgba(0,0,0,.4), 0 0 0 1px rgba(255,255,255,.1);
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  animation: appFloat 6s infinite ease-in-out;
+  margin: 20px auto; /* Margem vertical para garantir espaçamento */
+  max-height: calc(100vh - 40px); /* Limita altura máxima */
+  overflow-y: auto; /* Scroll interno se necessário */
   }
 
   @keyframes appFloat {
@@ -1543,5 +1551,4 @@ document.addEventListener('keydown', (e) => {
 });
 </script>
 </body>
-
 </html>
